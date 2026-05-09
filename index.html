@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول روابط IMDb - مع الترجمة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            direction: ltr;
+        }
+        button {
+            background-color: #f5c518;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #e3b716;
+        }
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>حول وافتح لينك IMDb</h2>
+    <input type="text" id="imdbUrl" placeholder="حط اللينك هنا (مثال: https://www.imdb.com/...)">
+    <br>
+    <button onclick="convertAndOpen()">حول وافتح الفيلم</button>
+    <div class="note">
+        ملاحظة: الكود بيحاول يفرض الترجمة العربي، لكن تشغيلها التلقائي بيعتمد على سيرفر الموقع نفسه.
+    </div>
+</div>
+
+<script>
+    function convertAndOpen() {
+        let originalUrl = document.getElementById("imdbUrl").value.trim();
+
+        if (originalUrl === "") {
+            alert("لو سمحت حط اللينك في الخانة الأول.");
+            return;
+        }
+
+        // استخدام Regex عشان نصطاد كود الفيلم بس (مثال: tt0172495) من أي لينك
+        let match = originalUrl.match(/tt\d+/);
+
+        if (match) {
+            let movieId = match[0]; // ده كود الفيلم الصافي
+            
+            // بنبني اللينك الجديد وبنضيف عليه بارامترات الترجمة (lang=ar و sub=ar)
+            let newUrl = "https://www.playimdb.com/title/" + movieId + "/?lang=ar&sub=ar";
+            
+            // نفتح اللينك في صفحة جديدة
+            window.open(newUrl, "_blank");
+            
+            // نفضي الخانة بعد الفتح
+            document.getElementById("imdbUrl").value = "";
+        } else {
+            // لو اللينك مفيهوش كود الفيلم (tt) بيطلع رسالة تنبيه
+            alert("اللينك ده مش مظبوط أو مفيهوش كود الفيلم (اللي بيبدأ بـ tt). اتأكد منه تاني.");
+        }
+    }
+</script>
+
+</body>
+</html>
